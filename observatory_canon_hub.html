@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Observatory — Project Canon</title>
+<meta name="description" content="The complete canon of The Observatory. A digital world for inner work, designed in the lineage of Purple Moon, Cyan Worlds, and the bhakti tradition of Neem Karoli Baba.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F5EFE2;
+  --paper-warm:#EAE2CD;
+  --paper-cool:#EFE9D9;
+  --ink:#1A1812;
+  --ink-soft:#3D3826;
+  --ink-faint:#6E6549;
+  --ink-ghost:#A89D7E;
+  --rust:#7A3E28;
+  --night:#0B0A07;
+  --rule:#C8BB94;
+}
+
+html{scroll-behavior:smooth;font-size:17px}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'EB Garamond',Georgia,serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== HERO ===== */
+.hero{
+  background:var(--night);
+  color:#D8CDA8;
+  padding:6rem 2rem 5rem;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#E8DCB0;animation:tw var(--d,4s) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:var(--lo,.08)}to{opacity:var(--hi,.55)}}
+
+.hero-eyebrow{
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:#5A5240;margin-bottom:2.5rem;position:relative;z-index:2;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(48px,9vw,86px);
+  line-height:1;
+  letter-spacing:-.01em;
+  margin-bottom:1.5rem;
+  position:relative;z-index:2;
+  color:#E8DCB0;
+}
+.hero-sub{
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:clamp(18px,2.4vw,22px);
+  color:#8A7E5A;
+  max-width:580px;
+  margin:0 auto 3rem;
+  position:relative;z-index:2;
+  line-height:1.6;
+}
+.hero-meta{
+  display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:#5A5240;position:relative;z-index:2;
+}
+.hero-meta span{display:flex;align-items:center;gap:.5rem}
+.hero-meta span::before{content:'';width:4px;height:4px;background:#5A5240;border-radius:50%;}
+.hero-meta span:first-child::before{display:none}
+
+/* ===== INTRO ===== */
+.intro{
+  padding:5rem 2rem;
+  background:var(--paper);
+}
+.wrap{max-width:760px;margin:0 auto}
+
+.kicker{
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--ink-ghost);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.kicker::after{content:'';flex:1;height:.5px;background:var(--ink-ghost);}
+
+.h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  margin-bottom:1.5rem;
+  color:var(--ink);
+}
+.lede{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(20px,2.6vw,26px);
+  line-height:1.6;
+  color:var(--ink-soft);
+  margin-bottom:2rem;
+}
+.body p{
+  margin-bottom:1.25rem;
+  font-size:18px;
+  line-height:1.85;
+  color:var(--ink-soft);
+}
+.body p em{color:var(--rust);font-style:italic}
+.body p strong{color:var(--ink);font-weight:500}
+
+/* ===== PILLARS ===== */
+.pillars{
+  background:var(--paper-warm);
+  padding:5rem 2rem;
+  border-top:.5px solid var(--rule);
+  border-bottom:.5px solid var(--rule);
+}
+.pillars-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.pillar{
+  border-left:1.5px solid var(--rule);
+  padding-left:1.25rem;
+}
+.pillar-name{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:20px;
+  color:var(--ink);
+  margin-bottom:.35rem;
+}
+.pillar-meta{
+  font-style:italic;font-size:12px;color:var(--rust);letter-spacing:.05em;
+  margin-bottom:.7rem;
+}
+.pillar-body{font-size:15px;line-height:1.65;color:var(--ink-soft)}
+
+/* ===== INSTRUMENTS ===== */
+.instruments{
+  padding:5rem 2rem;
+  background:var(--paper);
+}
+.inst-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.25rem;
+  margin-top:3rem;
+}
+.inst{
+  background:var(--paper-warm);
+  border:.5px solid var(--rule);
+  padding:1.75rem;
+  position:relative;
+}
+.inst-num{
+  position:absolute;top:1rem;right:1.25rem;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:24px;color:var(--ink-ghost);font-weight:300;
+}
+.inst-name{
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-size:22px;color:var(--ink);margin-bottom:.3rem;
+}
+.inst-inst{
+  font-style:italic;font-size:12px;color:var(--rust);
+  letter-spacing:.04em;margin-bottom:.85rem;
+}
+.inst-body{font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+
+/* ===== CANON LIBRARY ===== */
+.library{
+  padding:5rem 2rem;
+  background:var(--paper-cool);
+  border-top:.5px solid var(--rule);
+}
+.lib-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:1rem;
+  margin-top:3rem;
+}
+.doc{
+  display:block;
+  text-decoration:none;
+  color:var(--ink);
+  background:var(--paper);
+  border:.5px solid var(--rule);
+  padding:1.5rem 1.5rem 1.35rem;
+  transition:all .25s ease;
+  position:relative;
+}
+.doc:hover{
+  border-color:var(--ink-faint);
+  background:#FBF6E9;
+  transform:translateY(-2px);
+}
+.doc:hover::after{
+  content:'→';
+  position:absolute;top:1.5rem;right:1.5rem;
+  color:var(--rust);font-size:18px;
+}
+.doc-num{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rust);margin-bottom:.4rem;font-weight:500;
+}
+.doc-title{
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-size:19px;line-height:1.25;
+  margin-bottom:.5rem;color:var(--ink);
+}
+.doc-desc{font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.doc-type{
+  display:inline-block;margin-top:.7rem;
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-ghost);
+}
+
+.lib-section-mark{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:15px;color:var(--ink-faint);
+  grid-column:1/-1;margin-top:1.5rem;
+  padding-bottom:.5rem;border-bottom:.5px solid var(--rule);
+}
+.lib-section-mark:first-child{margin-top:0}
+
+/* ===== FOUNDER ===== */
+.founder{
+  background:var(--night);
+  color:#A89D7E;
+  padding:5rem 2rem;
+  text-align:center;
+}
+.founder .kicker{color:#5A5240;}
+.founder .kicker::after{background:#5A5240;}
+.founder-name{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(28px,4vw,36px);color:#D8CDA8;
+  margin-bottom:.4rem;
+}
+.founder-role{font-style:italic;font-size:15px;color:#7A6F50;margin-bottom:2rem;}
+.founder-body{
+  max-width:560px;margin:0 auto;font-size:17px;line-height:1.85;
+  color:#9A8E70;text-align:left;
+}
+.founder-body p{margin-bottom:1rem}
+.founder-body em{color:#D8CDA8;font-style:italic}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:var(--paper);
+  padding:3rem 2rem 2.5rem;
+  text-align:center;
+  border-top:.5px solid var(--rule);
+}
+.footer-mantra{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:1rem;
+}
+.footer-meta{font-size:13px;color:var(--ink-ghost);font-style:italic;}
+.footer-rule{width:60px;height:.5px;background:var(--rule);margin:0 auto 1.5rem;}
+
+@media (max-width:600px){
+  .hero{padding:4rem 1.5rem 3.5rem}
+  .intro,.pillars,.instruments,.library,.founder{padding:3.5rem 1.5rem}
+  .hero-meta{flex-direction:column;gap:.5rem}
+  .hero-meta span::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-eyebrow">A project canon · in progress · share-ready</div>
+  <h1 class="hero-title">The Observatory</h1>
+  <p class="hero-sub">A digital world for inner work. The complete project canon, organized for designers, collaborators, and aligned investors.</p>
+  <div class="hero-meta">
+    <span>Founded 2026</span>
+    <span>Jacksonville · San Francisco</span>
+    <span>20 canon artifacts</span>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap">
+    <div class="kicker">What this is</div>
+    <h2 class="h2">A quiet place for watching your own patterns.</h2>
+    <p class="lede">The Observatory is a contemplative software product that uses real Vedic astronomical computation, AI-assisted self-observation, and a daily practice to help adults watch their own patterns clearly enough to quiet the ego over time.</p>
+    <div class="body">
+      <p>It is built on the premise that <em>a relationship with AI should deepen the human sense of self rather than colonize it.</em> The current generation of wellness apps optimize for engagement at the cost of inner life. The Observatory is the inversion of that pattern — designed to make itself less necessary over time as the observer learns to hear their own inner voice.</p>
+      <p>The product is positioned at the specific intersection that Dario Amodei named in <em>Machines of Loving Grace</em> but couldn't fully answer — what humans do with themselves when AI handles most of the cognitive and productive load. The Observatory is one small, specific answer: <strong>infrastructure for the inner life, rooted in a 4,000-year-old contemplative tradition, delivered through modern computation, designed to refuse engagement metrics on principle.</strong></p>
+      <p>The product takes the form of six instruments, a 90-day seasonal practice, a companion field guide book, a quiet community of fellow observers, and — for enterprises — a white-label deployment for retreat centers, lineage communities, and aligned organizations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ANCESTORS -->
+<section class="pillars">
+  <div class="wrap">
+    <div class="kicker">The three founding ancestors</div>
+    <h2 class="h2">Built from three specific lineages.</h2>
+    <p class="lede">Every real project has ancestors. The Observatory has three, and each gave us something the others couldn't.</p>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-name">Brenda Laurel<br>& Purple Moon</div>
+        <div class="pillar-meta">1993–1999</div>
+        <div class="pillar-body">The transmedia world architecture. The research-first ethic. The design test: <em>"to exploit them or to love them."</em></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-name">Ram Dass<br>& Maharaj-ji</div>
+        <div class="pillar-meta">1967–present</div>
+        <div class="pillar-body">The spiritual spine. The four instructions that became the four-instrument architecture. The witnessing stance.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-name">Cyan Worlds<br>& Myst</div>
+        <div class="pillar-meta">1993–present</div>
+        <div class="pillar-body">The world-as-portal design. No instructions, no failure. Patient attention rewarded with meaning. The named island the observer inhabits.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUMENTS -->
+<section class="instruments">
+  <div class="wrap">
+    <div class="kicker">The architecture</div>
+    <h2 class="h2">Six instruments. One observer. One island.</h2>
+    <p class="lede">Each instrument is a different vantage on the same person. The cross-reference engine reads them against each other across a season.</p>
+    <div class="inst-grid">
+      <div class="inst">
+        <div class="inst-num">i</div>
+        <div class="inst-name">The Sky Chart</div>
+        <div class="inst-inst">Remember God</div>
+        <div class="inst-body">A sidereal Vedic chart computed from birth data using Swiss Ephemeris. Natal positions, nakshatras, dasha timeline. The costume the soul arrived in.</div>
+      </div>
+      <div class="inst">
+        <div class="inst-num">ii</div>
+        <div class="inst-name">The Mind Chart</div>
+        <div class="inst-inst">Tell the truth</div>
+        <div class="inst-body">A map of the observer's attention patterns, belief weights, and habits of prediction. What you reach for first. What you don't see.</div>
+      </div>
+      <div class="inst">
+        <div class="inst-num">iii</div>
+        <div class="inst-name">The System Chart</div>
+        <div class="inst-inst">Serve everyone</div>
+        <div class="inst-body">A causal graph of the loops, attractors, and phase transitions in a life. Where service breaks the loop. Where hoarding holds it shut.</div>
+      </div>
+      <div class="inst">
+        <div class="inst-num">iv</div>
+        <div class="inst-name">The Lineage Chart</div>
+        <div class="inst-inst">Love everyone</div>
+        <div class="inst-body">A genogram with pattern tagging across generations. Behavioral, not genetic. The love that arrived through the line whether or not it was asked for.</div>
+      </div>
+      <div class="inst">
+        <div class="inst-num">v</div>
+        <div class="inst-name">The Body Chart</div>
+        <div class="inst-inst">Be here now</div>
+        <div class="inst-body">A daily somatic check-in. Not a biometric tracker. A contemplative practice that treats the body as the chart that cannot lie.</div>
+      </div>
+      <div class="inst">
+        <div class="inst-num">vi</div>
+        <div class="inst-name">The Thread Room</div>
+        <div class="inst-inst">See clearly. Love anyway.</div>
+        <div class="inst-body">A cross-chart reading between the observer and any person they are karmically tethered to. Not compatibility. The architecture, named.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="library">
+  <div class="wrap">
+    <div class="kicker">The canon library</div>
+    <h2 class="h2">Twenty artifacts. One project.</h2>
+    <p class="lede">Each document below is part of the project canon. Together they describe the architecture, the philosophy, the business model, the design ethic, the launch strategy, and the working prototypes.</p>
+
+    <div class="lib-grid">
+
+      <div class="lib-section-mark">Foundation · philosophy & architecture</div>
+
+      <a class="doc" href="observatory_next_level_v1.1.md" target="_blank">
+        <div class="doc-num">01 · core vision</div>
+        <div class="doc-title">The Observatory — Next Level v1.1</div>
+        <div class="doc-desc">The full elevated vision. Six instruments. The long arc beyond a single season. The Insight Timer bridge. The realigned investment ask.</div>
+        <span class="doc-type">Markdown · 18 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_three_ancestors.md" target="_blank">
+        <div class="doc-num">02 · lineage</div>
+        <div class="doc-title">Three Ancestors</div>
+        <div class="doc-desc">Laurel, Ram Dass, Myst — what each gave us and how they interlock. The foundational lineage document.</div>
+        <span class="doc-type">Markdown · 8 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_machines_of_loving_grace_analysis.md" target="_blank">
+        <div class="doc-num">03 · positioning</div>
+        <div class="doc-title">Machines of Loving Grace — analysis</div>
+        <div class="doc-desc">Dario Amodei's essay read against the Observatory's positioning. Why this is the right answer to the meaning question AI cannot fully address.</div>
+        <span class="doc-type">Markdown · 10 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_lilith_threshold_v1.0.md" target="_blank">
+        <div class="doc-num">04 · entry point design</div>
+        <div class="doc-title">The Lilith Threshold</div>
+        <div class="doc-desc">The 90-second entry experience that recognizes the visitor before asking anything of her. The Observatory's doorway.</div>
+        <span class="doc-type">Markdown · 6 min read</span>
+      </a>
+
+      <div class="lib-section-mark">Product · prototypes & deliverables</div>
+
+      <a class="doc" href="observatory_landing_page.html" target="_blank">
+        <div class="doc-num">05 · web prototype</div>
+        <div class="doc-title">Landing Page (HTML prototype)</div>
+        <div class="doc-desc">The current landing page design — three doorways for investor, observer, and enterprise partner. Live-quality HTML.</div>
+        <span class="doc-type">HTML · interactive</span>
+      </a>
+
+      <a class="doc" href="observatory_field_guide_v2.html" target="_blank">
+        <div class="doc-num">06 · book draft</div>
+        <div class="doc-title">Field Guide v2 (HTML visual)</div>
+        <div class="doc-desc">The companion field guide book draft as a visual. Diary-format entries, marginalia, the design language of the printed product.</div>
+        <span class="doc-type">HTML · 12 spreads</span>
+      </a>
+
+      <a class="doc" href="observatory_first_watch_v0.1.md" target="_blank">
+        <div class="doc-num">07 · onboarding spec</div>
+        <div class="doc-title">First Watch v0.1</div>
+        <div class="doc-desc">The observer's first 20-30 minute experience. Tone, pacing, what gets said, what gets withheld. The acceptance test for the door.</div>
+        <span class="doc-type">Markdown · 8 min read</span>
+      </a>
+
+      <a class="doc" href="chart_work_ontology_v0.1.md" target="_blank">
+        <div class="doc-num">08 · content schema</div>
+        <div class="doc-title">Chart Work Ontology v0.1</div>
+        <div class="doc-desc">The twenty archetypal themes that serve as both the book's table of contents and the cross-reference engine's schema.</div>
+        <span class="doc-type">Markdown · 12 min read</span>
+      </a>
+
+      <a class="doc" href="chart_work_reading_001.md" target="_blank">
+        <div class="doc-num">09 · calibration fixture</div>
+        <div class="doc-title">First Worked Reading</div>
+        <div class="doc-desc">A full chart reading following the Observatory's voice and method. The fixture every future automated reading is calibrated against.</div>
+        <span class="doc-type">Markdown · 15 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_engineer_brief_v0.1.md" target="_blank">
+        <div class="doc-num">10 · technical brief</div>
+        <div class="doc-title">Engineer Brief v0.1</div>
+        <div class="doc-desc">For technical partners. The architecture, the computation stack (Swiss Ephemeris, sidereal/Lahiri), the design constraints.</div>
+        <span class="doc-type">Markdown · 10 min read</span>
+      </a>
+
+      <div class="lib-section-mark">Business · investment & strategy</div>
+
+      <a class="doc" href="observatory_investor_deck_v0.1.html" target="_blank">
+        <div class="doc-num">11 · investor deck</div>
+        <div class="doc-title">Investor Deck v0.1 (HTML)</div>
+        <div class="doc-desc">Ten slides. $750K raise from aligned angels for 18-month build. The founding circle structure.</div>
+        <span class="doc-type">HTML · 10 slides</span>
+      </a>
+
+      <a class="doc" href="observatory_investor_target_list_v0.1.md" target="_blank">
+        <div class="doc-num">12 · investor strategy</div>
+        <div class="doc-title">Investor Target List v0.1</div>
+        <div class="doc-desc">Four tiers from warmest paths outward. Ram Dass community, contemplative-tech veterans, the Wisdom 2.0 ecosystem, and conscious-capital firms.</div>
+        <span class="doc-type">Markdown · 15 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_wisdom_ai_summit_strategy_v0.2.md" target="_blank">
+        <div class="doc-num">13 · launch pilot</div>
+        <div class="doc-title">Wisdom & AI Summit Strategy v0.2</div>
+        <div class="doc-desc">The May 14, 2026 pilot at SFJAZZ. Soren Gordhamer, Wisdom Ventures, the founding cohort plan, and the Adventure Treks path to Sam Altman.</div>
+        <span class="doc-type">Markdown · 14 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_outreach_emails_soren_sam.md" target="_blank">
+        <div class="doc-num">14 · outreach</div>
+        <div class="doc-title">Outreach Drafts — Soren & Sam</div>
+        <div class="doc-desc">Two carefully drafted emails. One to Soren Gordhamer (Wisdom 2.0 / Wisdom Ventures), one to Sam Altman (Adventure Treks alumni path).</div>
+        <span class="doc-type">Markdown · 5 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_stage_demo_may21.html" target="_blank">
+        <div class="doc-num">15 · live demo</div>
+        <div class="doc-title">Stage Demo (May 21, 2026)</div>
+        <div class="doc-desc">The live 5-minute lightning demo for the Jacksonville tech founder audience. Working volunteer-chart-reading interface.</div>
+        <span class="doc-type">HTML · interactive</span>
+      </a>
+
+      <a class="doc" href="observatory_stage_script_may21.md" target="_blank">
+        <div class="doc-num">16 · stage script</div>
+        <div class="doc-title">Stage Script (May 21)</div>
+        <div class="doc-desc">The word-for-word script for the Jacksonville lightning demo. The 5-minute moment for tech founders, ending in a $750K ask.</div>
+        <span class="doc-type">Markdown · 4 min read</span>
+      </a>
+
+      <div class="lib-section-mark">Evidence · case studies & trust artifacts</div>
+
+      <a class="doc" href="observatory_case_study_001_algol.md" target="_blank">
+        <div class="doc-num">17 · differentiation</div>
+        <div class="doc-title">Case Study #001 — The Algol Read</div>
+        <div class="doc-desc">A real-time comparison between viral fear-bait astrology TikTok and the Observatory's response. The product's differentiation made visible.</div>
+        <span class="doc-type">Markdown · 8 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_trust_artifact_001.md" target="_blank">
+        <div class="doc-num">18 · trust artifact</div>
+        <div class="doc-title">Trust Artifact #001</div>
+        <div class="doc-desc">A confidential vulnerability log demonstrating the Observatory's capacity to hold the full person, not only the presentable one.</div>
+        <span class="doc-type">Markdown · 6 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_foundation_and_rob_prep_v0.1.md" target="_blank">
+        <div class="doc-num">19 · partner brief</div>
+        <div class="doc-title">Foundation & Partner Brief</div>
+        <div class="doc-desc">The original technical-partner briefing document. Used to onboard the first engineering collaborator.</div>
+        <span class="doc-type">Markdown · 11 min read</span>
+      </a>
+
+      <a class="doc" href="observatory_field_guide_draft.html" target="_blank">
+        <div class="doc-num">20 · early draft</div>
+        <div class="doc-title">Field Guide — Initial Visual Draft</div>
+        <div class="doc-desc">The first visual draft of the field guide book. Kept in the canon as historical reference; superseded by v2.</div>
+        <span class="doc-type">HTML · 6 spreads</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder">
+  <div class="wrap">
+    <div class="kicker">The founder</div>
+    <div class="founder-name">Maggie · GGS Media</div>
+    <div class="founder-role">Jacksonville, Florida</div>
+    <div class="founder-body">
+      <p>The Observatory is built by Maggie at GGS Media (also operating as 904 ELEMENTS), in Jacksonville, Florida. The project sits inside the Saturn–Rahu dasha window of her Vedic chart — a multi-year period explicitly designed for surfacing what has been underground.</p>
+      <p>Maggie's first book, <em>Yogi Medicine</em>, was released April 30, 2026. The Observatory is the second offering, designed as a transmedia world rather than a standalone product — book, software, community, and seasonal practice held inside one named architecture.</p>
+      <p>She is currently raising $750K from aligned angels for an 18-month build, with the Wisdom & AI Summit pilot at SFJAZZ on May 14, 2026 as the founding cohort moment, and the Jacksonville stage demo on May 21, 2026 as the local raise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-rule"></div>
+  <div class="footer-mantra">Love · Serve · Remember God · Tell the truth</div>
+  <div class="footer-meta">The Observatory · Built by GGS Media · Dedicated to Maharaj-ji</div>
+</footer>
+
+<script>
+const s=document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const el=document.createElement('div');
+  const sz=Math.random()*1.7+.4;
+  const lo=(Math.random()*.1+.04).toFixed(2);
+  const hi=(Math.random()*.5+.15).toFixed(2);
+  const d=(Math.random()*5+2).toFixed(1);
+  el.className='star';
+  el.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--lo:${lo};--hi:${hi};--d:${d}s;animation-delay:${(Math.random()*5).toFixed(1)}s`;
+  s.appendChild(el);
+}
+</script>
+</body>
+</html>

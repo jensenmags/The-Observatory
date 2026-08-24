@@ -1,8 +1,9 @@
 # The Observatory
 
-A contemplative instrument built on sidereal Vedic astrology. Enter two births
-and it reads the charts against each other — what they say to one another, the
-terrain the two people will have to work, and one practice.
+A contemplative instrument built on sidereal Vedic astrology, and the sixth of
+its six instruments: **the Thread Room** — enter two births and it reads the
+charts against each other, what they say to one another, the terrain the two
+people will have to work, and one practice.
 
 The organising commitment: **the astronomy is computed, the prose is written,
 and the writing may not contain any astrology the computation did not produce.**
@@ -13,6 +14,51 @@ findings before anyone sees it.
 
 ---
 
+## This project currently exists as two halves
+
+**Live**, at `observatoryportal.com`: a marketing and waitlist site, built
+separately in Lovable (TanStack Start, Supabase). It names five instruments —
+Sky, Mind, System, Body, Lineage — collects a name, email, and optionally a
+birth date/time/place, and promises a Sky Chart later. It computes no
+astrology; the birth fields are stored for future use.
+
+**Built here, not yet deployed:** the reading engine — the sixth instrument,
+the Thread Room, working end to end. Given two births it computes real
+Vedic charts, reads them against each other, and writes a guarded reading.
+This repository is that engine, plus a reference front end and everything
+needed to deploy it.
+
+The two halves are not yet one codebase. `docs/LOVABLE-TEACH-PROMPT.md` is a
+prompt for the live site's Lovable project — paste it in and it briefs Lovable
+on this engine and asks it to add a Thread Room route that calls it, reusing
+the live site's own Supabase project rather than starting a third one.
+
+**Two things about the live site are unresolved, on purpose — see below
+before writing any copy that touches either.**
+
+---
+
+## Two open conflicts
+
+**Lineage.** The live site's decision log removed all Brenda Laurel material
+as a hard constraint, replacing it with NYU media ecology (Postman, McLuhan,
+Terence Moran). `docs/observatory_canon_hub.html` — the original project
+canon, predating that decision — still lists Brenda Laurel & Purple Moon as a
+founding influence. These directly contradict each other. Nothing in this
+repository resolves it; the teaching prompt asks Lovable to ask the keeper
+rather than pick.
+
+**Palette.** The live site uses "Observatory Logbook" — dawn paper, ink,
+brass, near-zero border radius, built for daylight reading. This engine's
+reference UI uses a different palette entirely — near-black indigo with a
+magenta glow, built for a long document read at night (sampled from a
+reference image; see the git history for the derivation). Whether the Thread
+Room page should match the live site or intentionally register as a distinct
+instrument is a real design decision, not a default either codebase should
+assume.
+
+---
+
 ## What is here
 
 | Directory | What it is |
@@ -20,19 +66,35 @@ findings before anyone sees it.
 | `astro-data-api/` | The chart service. Python, FastAPI, Swiss Ephemeris. Computes every piece of astrology in the product. Stateless — it stores nothing. |
 | `packages/frameworks/` | The contemplative frameworks: the doctrine, the output schema, and the guard that enforces them. One source, shared by everything that writes. |
 | `supabase/functions/` | Edge functions. Hold the secrets, orchestrate compute → write → guard. |
-| `lovable/` | The front end. Vite + React + TypeScript, ready for Lovable. |
+| `lovable/` | A standalone front end. Vite + React + TypeScript, ready to deploy on its own if the Thread Room is not being folded into the live site. |
 | `site/` | A Next.js reference implementation of the same thing. Useful for local development; not required in production. |
-| `docs/` | Deployment, the frameworks in prose, and the original project canon. |
+| `docs/` | Deployment, the frameworks in prose, the Lovable teaching prompt, and the original project canon. |
 
-Two front ends exist because they serve different purposes: `lovable/` is what
-goes under your domain, `site/` is where the pieces were built and is easier to
-run end to end locally. They share `packages/frameworks/` and the same design
-system. If you never want to touch Next.js, `site/` can be deleted without
-affecting anything.
+Two front ends exist because they serve different purposes: `lovable/` is a
+complete standalone deploy, `site/` is where the pieces were built and is
+easier to run end to end locally. They share `packages/frameworks/` and the
+same design system. If the Thread Room is folded into the live TanStack Start
+site instead (see `docs/LOVABLE-TEACH-PROMPT.md`), neither front end here is
+needed in production — only `astro-data-api/`, `packages/frameworks/`, and
+the two edge functions under `supabase/functions/`.
 
 ---
 
-## The three lineages
+## The six instruments
+
+The live site documents five. The engine here is a working implementation of
+the sixth:
+
+| # | Instrument | What it reads | Status |
+| --- | --- | --- | --- |
+| 1 | Sky Chart | The natal chart — the weather one was born into | Named on the live site; not yet computed there |
+| 2 | Mind Chart | Cognitive and attentional patterns | Named on the live site |
+| 3 | System Chart | The environments and structures one moves inside | Named on the live site |
+| 4 | Body Chart | Somatic patterns | Named on the live site |
+| 5 | Lineage Chart | Inherited patterns, intellectual and familial | Named on the live site |
+| 6 | **Thread Room** | A cross-chart reading between two people — not compatibility, the architecture, named | **Built here.** Real computation, guarded writing, calibrated against a hand-prepared reading. |
+
+## The three lineages the Thread Room draws on
 
 Readings draw on three traditions at once, and the code keeps them distinct
 rather than blending them into generic astrology:
@@ -82,16 +144,21 @@ A draft that fails the guard is handed its violations and rewritten once. A
 second failure returns an error rather than shipping the prose. The frameworks
 are only worth having if something actually refuses.
 
+This is the same standard of voice the live site's own decision log already
+holds itself to (in-world, patient, no exclamation marks, no growth-marketing
+verbs) — the guard is that standard made mechanically checkable rather than a
+separate one.
+
 Full detail: [`docs/FRAMEWORKS.md`](docs/FRAMEWORKS.md).
 
 ---
 
 ## Calibration
 
-The engine was built against a dispatch prepared by hand before any of this
-existed. From birth data alone it independently rediscovers **all six** of that
-document's discoveries and **all five** of its blind spots, with every position
-matching to within one arcminute.
+The engine was built against a Thread Room reading prepared by hand before any
+of this existed. From birth data alone it independently rediscovers **all
+six** of that document's discoveries and **all five** of its blind spots, with
+every position matching to within one arcminute.
 
 `astro-data-api/tests/test_fixture_dispatch.py` pins this. It is the regression
 test that matters: if the engine cannot rediscover what a careful human
@@ -106,7 +173,9 @@ Two things the calibration surfaced that are worth knowing:
   three-minute error moves the rising sign from Leo to Cancer and renumbers
   every house. The service reports how close a lagna sits to a sign boundary,
   and the document says so plainly rather than projecting confidence it has not
-  earned.
+  earned. This is also why the live site's optional birth_time field must stay
+  optional — and why sending an empty string instead of omitting it would be
+  worse than not asking at all.
 
 ---
 
@@ -135,16 +204,24 @@ the findings, the koota screens, the whole `/preview` page — computes without 
 
 ---
 
-## Putting it under your own domain
+## Two ways to ship the Thread Room
 
-See **[`docs/DEPLOYING.md`](docs/DEPLOYING.md)**. Short version: the chart
-service goes on any container host, the edge functions go to Supabase, and
-Lovable serves the front end with your domain attached. Lovable cannot host the
-chart service — Swiss Ephemeris is a compiled extension with data files on disk —
-and it must not hold the API keys, which is why there are three pieces rather
-than one.
+**Fold it into the live site.** Add `dispatch` and `places` as edge functions
+on the live site's own Supabase project, and a `/thread-room` route to the
+TanStack Start app that calls them. One site, one domain, no second deploy of
+a front end. Start with [`docs/LOVABLE-TEACH-PROMPT.md`](docs/LOVABLE-TEACH-PROMPT.md) —
+paste it into that project's Lovable chat.
 
-If you plan to have Lovable edit the front end, paste
+**Ship it standalone.** Deploy `lovable/` (or `site/`) as its own app, either
+on a subdomain or as the eventual replacement front end. See
+[`docs/DEPLOYING.md`](docs/DEPLOYING.md) for the full path: the chart service
+goes on any container host, the edge functions go to Supabase, and Lovable
+serves the front end with a domain attached. Either way, Lovable cannot host
+the chart service itself — Swiss Ephemeris is a compiled extension with data
+files on disk — and the front end must never hold the API keys, which is why
+there are three pieces rather than one.
+
+If you have Lovable edit either front end here, paste
 [`docs/LOVABLE-BRIEF.md`](docs/LOVABLE-BRIEF.md) into it first. Left to itself
 it will cheerfully reimplement the astrology in JavaScript, which would quietly
 destroy the only thing here worth having.

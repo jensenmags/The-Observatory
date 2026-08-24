@@ -1,0 +1,14 @@
+{
+  "//": "Compiles the framework layer to CommonJS so node --test can run it. Node's ESM loader requires explicit file extensions on relative imports, which the Next app deliberately does not use.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".framework-test",
+    "jsx": "react-jsx",
+    "incremental": false,
+    "declaration": false
+  },
+  "include": ["lib/frameworks/**/*.ts"]
+}

@@ -129,7 +129,7 @@ export function BirthFields({
             style={{
               display: "flex", alignItems: "center", gap: "0.45rem",
               marginTop: "0.5rem", textTransform: "none", letterSpacing: 0,
-              fontSize: "13px", color: "var(--ghost-dim)",
+              fontSize: "13px", color: "var(--text-dim)",
             }}
           >
             <input

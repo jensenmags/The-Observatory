@@ -25,7 +25,7 @@ export default function Home() {
           </h2>
           <div style={{ display: "grid", gap: "1.6rem", maxWidth: "42rem" }}>
             <p>
-              <strong style={{ color: "var(--cream)", fontWeight: 500 }}>
+              <strong style={{ color: "var(--text-bright)", fontWeight: 500 }}>
                 Jyotisha
               </strong>{" "}
               — the Parashari and Jaimini systems. Grahas, bhavas, dashas and the
@@ -33,7 +33,7 @@ export default function Home() {
               life rather than a personality type.
             </p>
             <p>
-              <strong style={{ color: "var(--cream)", fontWeight: 500 }}>
+              <strong style={{ color: "var(--text-bright)", fontWeight: 500 }}>
                 The nakshatras
               </strong>{" "}
               — the older lunar stream. Twenty-seven star mansions read through
@@ -41,7 +41,7 @@ export default function Home() {
               temperament of a person.
             </p>
             <p>
-              <strong style={{ color: "var(--cream)", fontWeight: 500 }}>
+              <strong style={{ color: "var(--text-bright)", fontWeight: 500 }}>
                 Pancha Kosha
               </strong>{" "}
               — the five sheaths of the Taittiriya Upanishad, which give every

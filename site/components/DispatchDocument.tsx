@@ -117,7 +117,7 @@ function KootaTable({ koota }: { koota: Koota }) {
         ))}
       </div>
       <p className="screen-total">
-        <strong style={{ color: "var(--cream-dim)" }}>
+        <strong style={{ color: "var(--text)" }}>
           {koota.total} of {koota.maximum}
         </strong>{" "}
         — the classical threshold is {koota.threshold}. {koota.note}
@@ -135,9 +135,9 @@ function PoruthamTable({ porutham }: { porutham: Porutham }) {
           <div className="screen-row" key={p.name}>
             <span className="name">
               {p.name}
-              {p.veto && <span style={{ color: "var(--rust)" }}> ·</span>}
+              {p.veto && <span style={{ color: "var(--accent)" }}> ·</span>}
             </span>
-            <span className="score" style={{ color: p.passed ? "var(--ghost)" : "var(--rust)" }}>
+            <span className="score" style={{ color: p.passed ? "var(--text-soft)" : "var(--accent)" }}>
               {p.passed ? "holds" : "fails"}
             </span>
             <span className="detail">{p.detail}</span>

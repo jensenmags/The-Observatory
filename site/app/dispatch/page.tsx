@@ -181,11 +181,11 @@ export default function DispatchPage() {
             <p>{error}</p>
             {violations.length > 0 && (
               <>
-                <p style={{ marginTop: "0.8rem", fontSize: "13.5px", color: "var(--ghost)" }}>
+                <p style={{ marginTop: "0.8rem", fontSize: "13.5px", color: "var(--text-soft)" }}>
                   The draft was refused for breaking the frameworks. Nothing was
                   sent, which is the intended behaviour:
                 </p>
-                <ul style={{ marginTop: "0.5rem", paddingLeft: "1.2rem", fontSize: "13.5px", color: "var(--ghost)" }}>
+                <ul style={{ marginTop: "0.5rem", paddingLeft: "1.2rem", fontSize: "13.5px", color: "var(--text-soft)" }}>
                   {violations.map((v, i) => (
                     <li key={i}>{v.doctrine} — {v.message}</li>
                   ))}

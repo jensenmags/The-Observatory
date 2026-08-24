@@ -1,3 +1,7 @@
+// GENERATED FILE — DO NOT EDIT.
+// Source: packages/frameworks/compose.ts
+// Regenerate with: npm run sync:frameworks
+
 /**
  * Building the writer's brief from computed findings.
  *
@@ -8,9 +12,9 @@
  * writer makes.
  */
 
-import { FRAMEWORK_VERSION, renderDoctrine, type ReadingKind } from "./doctrine";
-import { KOSHA_META, KOSHA_ORDER } from "./koshas";
-import { VOICE_QUALITIES } from "./voice";
+import { FRAMEWORK_VERSION, renderDoctrine, type ReadingKind } from "./doctrine.ts";
+import { KOSHA_META, KOSHA_ORDER } from "./koshas.ts";
+import { VOICE_QUALITIES } from "./voice.ts";
 
 export interface Evidence {
   statement: string;

@@ -1,145 +1,156 @@
-## The Observatory
+# The Observatory
 
-**A digital world for inner work.**
+A contemplative instrument built on sidereal Vedic astrology. Enter two births
+and it reads the charts against each other — what they say to one another, the
+terrain the two people will have to work, and one practice.
 
-The Observatory is a contemplative software product designed to help adults
-watch their own patterns clearly enough to quiet the ego over time. It is built
-on real sidereal computation, refuses engagement metrics on principle, and is
-designed to make itself less necessary as the observer learns to hear their own
-inner voice.
+The organising commitment: **the astronomy is computed, the prose is written,
+and the writing may not contain any astrology the computation did not produce.**
+A reader trusts "his Jupiter at 10°48' Libra, four degrees from her Moon, both
+in Swati" because it was calculated. That trust does not survive the first
+invented degree, so a guard checks every finished reading against the computed
+findings before anyone sees it.
 
 ---
 
-### What is in this repository
+## What is here
 
-| Path | What it is |
-|---|---|
-| `astro-data-api/` | The chart service. FastAPI over Swiss Ephemeris: natal charts, Vimshottari periods, and cross-chart synastry. Stateless; stores nothing. |
-| `site/` | The Next.js application: intake, the dispatch, and the contemplative frameworks. |
-| `site/lib/frameworks/` | The doctrine, schema and guard that govern what a reading may say. |
-| `docs/FRAMEWORKS.md` | Why the frameworks are shaped the way they are, and which rules are actually enforced. |
-| `docs/observatory_canon_hub.html` | The project canon. |
+| Directory | What it is |
+| --- | --- |
+| `astro-data-api/` | The chart service. Python, FastAPI, Swiss Ephemeris. Computes every piece of astrology in the product. Stateless — it stores nothing. |
+| `packages/frameworks/` | The contemplative frameworks: the doctrine, the output schema, and the guard that enforces them. One source, shared by everything that writes. |
+| `supabase/functions/` | Edge functions. Hold the secrets, orchestrate compute → write → guard. |
+| `lovable/` | The front end. Vite + React + TypeScript, ready for Lovable. |
+| `site/` | A Next.js reference implementation of the same thing. Useful for local development; not required in production. |
+| `docs/` | Deployment, the frameworks in prose, and the original project canon. |
 
-### The three lineages
+Two front ends exist because they serve different purposes: `lovable/` is what
+goes under your domain, `site/` is where the pieces were built and is easier to
+run end to end locally. They share `packages/frameworks/` and the same design
+system. If you never want to touch Next.js, `site/` can be deleted without
+affecting anything.
 
-Every reading is read through three traditions at once, and the code is
-organised so each is visible rather than blended into a general-purpose
-"astrology" layer.
+---
 
-**Jyotish — Parashari and Jaimini.** Grahas, bhavas, whole-sign houses,
-Vimshottari dashas, and the Jaimini chara karakas. It maps ripening karma
-(*prarabdha*) and the seasons a life moves through, not a personality type. The
-Darakaraka — the planet at the lowest degree, significator of the spouse — is
-computed here, and the tradition's claim is that a chart describes the partner
-before the partner arrives.
+## The three lineages
 
-**The nakshatras.** The older lunar stream: twenty-seven star mansions read
-through the Moon as *manas*, the inner emotional heart and devotional
-temperament. Gana, nadi, yoni and a fixed temperament vocabulary per star, so
-two readings of the same Moon do not invent two different metaphors for it.
+Readings draw on three traditions at once, and the code keeps them distinct
+rather than blending them into generic astrology:
 
-**Pancha Kosha and Samkhya.** The five sheaths, which give every reading its
-order and decide where a practice is allowed to live, plus the three gunas
-underneath them. See `docs/FRAMEWORKS.md` — this is structural, not decorative.
+- **Jyotisha — Parashari and Jaimini.** Grahas, bhavas, whole-sign houses,
+  Vimshottari dashas, and the chara karakas. Maps ripening karma and the long
+  seasons of a life, not a personality type.
+- **The nakshatras.** The older lunar stream: twenty-seven star mansions read
+  through the Moon as *manas* — inner emotional weather and devotional
+  temperament.
+- **Pancha Kosha and Samkhya.** The five sheaths of the Taittiriya Upanishad,
+  which give every reading its order, and the three gunas underneath.
 
-### A dispatch for someone you love
+The classical matchmaking grids — Ashta Koota's thirty-six points and the
+ten-parameter Dasa Porutham — are computed for romantic bonds and **deliberately
+withheld** for a child, a parent, a sibling or a friend. Scoring a mother and her
+son on a betrothal grid would be a category error wearing the costume of rigour.
 
-Enter two births and the Observatory reads the charts against each other. It
-computes first and writes second: the engine emits ranked, evidence-bearing
-findings, and the language model supplies only prose over them. It cannot
-introduce an astrological claim, because the guard checks the finished text
-against the computed evidence.
+## The five sheaths give a reading its order
 
-What the engine looks for:
+Every finding is assigned a sheath, and readings are composed outward-in:
+Annamaya (body) → Pranamaya (breath) → Manomaya (mind) → Vijnanamaya
+(discernment) → Anandamaya. Opening at the level of soul and destiny before
+touching body and breath is the standard failure of commercial astrology, and
+the ordering rule makes it structurally hard.
 
-- The shared nodal axis, including whole revolutions of the lunar nodes between
-  two births
-- Luminaries on the other person's rising degree, and shared nakshatras across
-  charts
-- Jupiter resting on a Moon, weighted by whether it rules the seventh
-- Darakaraka fulfilment — whether one chart's spouse-significator describes the
-  other person
-- Vargottama placements, and both Moons meeting in the navamsa
-- Kuja Dosha (manglik) with the tradition's cancellation rules
-- Ashta Koota (36 points) and Dasa Porutham (10 parameters, Rajju and Mahendra
-  carrying veto weight)
-- The tapasya: shared nadi, strained bhakoot axes, submerged Mars, twelfth-house
-  overlays, concurrent Saturn seasons
+The same model decides where a practice may live. A practice belongs to the two
+outer sheaths — something done, with the body or with rhythm and time. An
+instruction aimed at the thinking mind ("notice when you feel anxious", "journal
+about the pattern") installs a second observer inside the reader and feeds the
+ego the practice exists to quiet. That intuition is a rule the guard actually
+checks.
 
-The matchmaking grids are **gated on relationship kind**. They are marriage
-instruments, so they run for a beloved, a spouse or a partner, and are withheld
-for a child, a parent, a sibling, a friend or a teacher — where the absence of
-the grid is itself the correct reading.
+---
 
-### Precision, and where it stops
+## The frameworks are enforced, not requested
 
-The service reports its own limits rather than presenting a confident chart
-built on a guess:
+Three layers, each doing something the others cannot:
 
-- **Birth time is the sensitive input.** The rising sign changes roughly every
-  two hours, so the service measures how many minutes of birth time separate
-  this chart from a different lagna and warns when that is under twenty. For
-  the calibration pair, a three-minute error moves the ascendant from Leo to
-  Cancer and renumbers every house.
-- **No birth time means no houses.** They are withheld, not guessed. The Moon,
-  the nakshatras and the dasha timeline remain exact.
-- **Node convention is explicit.** True nodes are the default and are what the
-  calibration document used; the two conventions differ by enough to change a
-  nakshatra.
-- **Contested tables say so.** Where classical schools disagree — several koota
-  grids do — the result is marked `contested` rather than presented as settled.
+| Layer | What it does |
+| --- | --- |
+| **Doctrine** | Named, versioned rules, each with its rationale and an honest declaration of how it is enforced — `structural`, `guard`, or `prompt`. A rule marked `prompt` is one nobody has found a way to check yet, and saying so beats implying rigour the system lacks. |
+| **Schema** | The output contract. Several rules are unbreakable because the shape makes them so: a passage cannot exist without evidence ids; a reading cannot carry two practices; a practice has nowhere to put an unbounded duration. |
+| **Guard** | Deterministic validation of the finished text against the computed findings. Catches invented degrees and houses, forbidden registers, prediction, self-monitoring practices, out-of-order sheaths, and a koota score quoted without the cancellations that answer it. |
 
-### Running it
+A draft that fails the guard is handed its violations and rewritten once. A
+second failure returns an error rather than shipping the prose. The frameworks
+are only worth having if something actually refuses.
 
-The chart service:
+Full detail: [`docs/FRAMEWORKS.md`](docs/FRAMEWORKS.md).
+
+---
+
+## Calibration
+
+The engine was built against a dispatch prepared by hand before any of this
+existed. From birth data alone it independently rediscovers **all six** of that
+document's discoveries and **all five** of its blind spots, with every position
+matching to within one arcminute.
+
+`astro-data-api/tests/test_fixture_dispatch.py` pins this. It is the regression
+test that matters: if the engine cannot rediscover what a careful human
+astrologer found in two charts, it is not ready to write for anybody.
+
+Two things the calibration surfaced that are worth knowing:
+
+- **The nodes are true, not mean.** The two conventions differ by more than a
+  degree for those births — enough to move Rahu into a different nakshatra. The
+  original used true nodes, so that is the default, and a test pins it.
+- **Birth time dominates everything.** For one of the fixture charts, a
+  three-minute error moves the rising sign from Leo to Cancer and renumbers
+  every house. The service reports how close a lagna sits to a sign boundary,
+  and the document says so plainly rather than projecting confidence it has not
+  earned.
+
+---
+
+## Running it locally
 
 ```bash
+# 1. The chart service
 cd astro-data-api
 python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python download_ephe.py        # ~2 MB, covers 1800–2399 CE
-.venv/bin/python -m pytest               # 32 tests
+.venv/bin/python download_ephe.py
+.venv/bin/python -m pytest              # 32 tests, including the calibration fixture
 .venv/bin/uvicorn server:app --port 8000
-```
 
-The site:
-
-```bash
-cd site
+# 2. The frameworks
 npm install
-cp .env.example .env.local               # set ASTRO_API_URL, ANTHROPIC_API_KEY
-npm test                                 # 17 tests over the frameworks
-npm run dev
+npm test                                # 17 tests: the guard, exercised
+
+# 3. A front end
+cd site && npm run dev                  # Next.js, http://localhost:3000
+# or
+cd lovable && npm run dev               # Vite, http://localhost:5173 — try /preview
 ```
 
-`ANTHROPIC_API_KEY` is needed only to write prose; charts compute without it.
-With the service running, `/dispatch/preview` renders the calibration fixture
-against live computation and shows its guard verdict, no key required.
-
-### Calibration
-
-The engine is held against a dispatch prepared by hand before the service
-existed. `astro-data-api/tests/test_fixture_dispatch.py` asserts that it
-reproduces every position to the arcminute, both lagnas, all six of that
-document's discoveries and all five of its blind spots. If the engine cannot
-rediscover what a careful human astrologer found in those two charts, it is not
-ready to write for anybody.
-
-### Deployment
-
-The chart service ships as a Dockerfile with `railway.json`; the ephemeris files
-are fetched at build time so the running service never reaches the network. Set
-`SERVICE_TOKEN` on the service and `ASTRO_API_TOKEN` on the site to the same
-value. The site is a standard Next.js deployment.
+`ANTHROPIC_API_KEY` is needed only to write prose. Everything else — the charts,
+the findings, the koota screens, the whole `/preview` page — computes without it.
 
 ---
 
-### Lineage
+## Putting it under your own domain
 
-1. **Brenda Laurel & Purple Moon** — research-first transmedia world
-   architecture, and the design test: *"to exploit them or to love them."*
-2. **Ram Dass & Maharaj-ji** — the spiritual spine and the witnessing stance.
-3. **Cyan Worlds & Myst** — world-as-portal design, where patient attention is
-   rewarded with meaning.
+See **[`docs/DEPLOYING.md`](docs/DEPLOYING.md)**. Short version: the chart
+service goes on any container host, the edge functions go to Supabase, and
+Lovable serves the front end with your domain attached. Lovable cannot host the
+chart service — Swiss Ephemeris is a compiled extension with data files on disk —
+and it must not hold the API keys, which is why there are three pieces rather
+than one.
 
-*Built by GGS Media in Jacksonville, FL.*
-**Love · Serve · Remember · Tell the Truth**
+If you plan to have Lovable edit the front end, paste
+[`docs/LOVABLE-BRIEF.md`](docs/LOVABLE-BRIEF.md) into it first. Left to itself
+it will cheerfully reimplement the astrology in JavaScript, which would quietly
+destroy the only thing here worth having.
+
+---
+
+```
+Love · Serve · Remember · Tell the truth
+```

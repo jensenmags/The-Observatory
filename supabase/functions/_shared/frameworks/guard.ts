@@ -1,3 +1,7 @@
+// GENERATED FILE — DO NOT EDIT.
+// Source: packages/frameworks/guard.ts
+// Regenerate with: npm run sync:frameworks
+
 /**
  * Deterministic validation of a finished reading.
  *
@@ -12,9 +16,9 @@
  * reading is cheap and a reader's trust is not.
  */
 
-import { KOSHA_META, koshaRank, type Kosha } from "./koshas";
-import { ALWAYS_FORBIDDEN, scanRegisters, type RegisterId } from "./voice";
-import type { Dispatch, Passage, Practice, Reading } from "./schema";
+import { KOSHA_META, koshaRank, type Kosha } from "./koshas.ts";
+import { ALWAYS_FORBIDDEN, scanRegisters, type RegisterId } from "./voice.ts";
+import type { Dispatch, Passage, Practice, Reading } from "./schema.ts";
 
 export interface Violation {
   /** The doctrine this breaks. */

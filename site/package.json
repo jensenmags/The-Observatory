@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test \".framework-test/**/*.test.js\""
+    "test": "npm run test --workspace @observatory/frameworks"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",
@@ -15,7 +15,8 @@
     "next": "16.3.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "@observatory/frameworks": "*"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",

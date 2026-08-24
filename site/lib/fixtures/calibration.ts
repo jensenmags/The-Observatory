@@ -12,7 +12,7 @@
  * check the way a real reading does.
  */
 
-import type { Dispatch } from "@/lib/frameworks";
+import type { Dispatch } from "@observatory/frameworks";
 
 export const CALIBRATION_BIRTHS = {
   a: {

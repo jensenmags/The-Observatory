@@ -6,7 +6,7 @@
  * has to come off the same instrument.
  */
 
-import type { DispatchPayload } from "./frameworks";
+import type { DispatchPayload } from "@observatory/frameworks";
 
 const BASE = process.env.ASTRO_API_URL ?? "http://127.0.0.1:8000";
 const TOKEN = process.env.ASTRO_API_TOKEN ?? "";

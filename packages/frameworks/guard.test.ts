@@ -1,8 +1,8 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 
-import { guardDispatch, extractClaims, type GuardInput } from "./guard";
-import type { Dispatch } from "./schema";
+import { guardDispatch, extractClaims, type GuardInput } from "./guard.ts";
+import type { Dispatch } from "./schema.ts";
 
 const INPUT: GuardInput = {
   validEvidenceIds: ["nodal_axis", "jupiter_blessing", "shared_nadi"],

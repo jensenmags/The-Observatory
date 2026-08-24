@@ -1,3 +1,7 @@
+// GENERATED FILE — DO NOT EDIT.
+// Source: packages/frameworks/index.ts
+// Regenerate with: npm run sync:frameworks
+
 /**
  * The Observatory's contemplative frameworks.
  *
@@ -14,9 +18,10 @@
  * tested, cannot be varied per reading type, and quietly stops being obeyed.
  */
 
-export * from "./doctrine";
-export * from "./koshas";
-export * from "./voice";
-export * from "./schema";
-export * from "./guard";
-export * from "./compose";
+export * from "./doctrine.ts";
+export * from "./koshas.ts";
+export * from "./voice.ts";
+export * from "./schema.ts";
+export * from "./guard.ts";
+export * from "./compose.ts";
+export * from "./writer.ts";

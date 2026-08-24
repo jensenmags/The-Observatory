@@ -1,3 +1,7 @@
+// GENERATED FILE — DO NOT EDIT.
+// Source: packages/frameworks/schema.ts
+// Regenerate with: npm run sync:frameworks
+
 /**
  * The output contract.
  *
@@ -8,7 +12,7 @@
  */
 
 import { z } from "zod";
-import { KOSHA_ORDER, KOSHA_PRACTICE_ALLOWED } from "./koshas";
+import { KOSHA_ORDER, KOSHA_PRACTICE_ALLOWED } from "./koshas.ts";
 
 const koshaEnum = z.enum(KOSHA_ORDER);
 

@@ -1,3 +1,7 @@
+// GENERATED FILE — DO NOT EDIT.
+// Source: packages/frameworks/doctrine.ts
+// Regenerate with: npm run sync:frameworks
+
 /**
  * The contemplative frameworks, as versioned doctrine.
  *
@@ -20,7 +24,7 @@
  * system does not have.
  */
 
-import { KOSHA_ORDER, KOSHA_PRACTICE_ALLOWED } from "./koshas";
+import { KOSHA_ORDER, KOSHA_PRACTICE_ALLOWED } from "./koshas.ts";
 
 export type Enforcement = "structural" | "guard" | "prompt";
 

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { AstroServiceError, synastry } from "@/lib/astro";
 import { checkRateLimit, clientKey } from "@/lib/rate-limit";
 import { DispatchRequestSchema, toServicePayload } from "@/lib/validation";
-import { WriterError, writeDispatch } from "@/lib/writer";
+import { WriterError, writeDispatch } from "@observatory/frameworks";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;

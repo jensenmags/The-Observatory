@@ -10,7 +10,7 @@ import { notFound } from "next/navigation";
 
 import { synastry } from "@/lib/astro";
 import { DispatchDocument } from "@/components/DispatchDocument";
-import { guardDispatch, guardInputFor } from "@/lib/frameworks";
+import { guardDispatch, guardInputFor } from "@observatory/frameworks";
 import { CALIBRATION_BIRTHS, CALIBRATION_DISPATCH } from "@/lib/fixtures/calibration";
 
 export const dynamic = "force-dynamic";

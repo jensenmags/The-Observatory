@@ -1,0 +1,21 @@
+{
+  "name": "@observatory/frameworks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Observatory's contemplative frameworks: doctrine, output schema, and the guard that enforces them. Runtime-agnostic \u2014 consumed by the Next.js reference app and by the Supabase edge function.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.4.3",
+    "@anthropic-ai/sdk": "^0.120.0"
+  },
+  "scripts": {
+    "test": "tsc -p tsconfig.test.json && node --test \".test-build/**/*.test.js\""
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.5"
+  }
+}

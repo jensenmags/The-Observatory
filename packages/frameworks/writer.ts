@@ -16,10 +16,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 
 import {
-  DispatchSchema, dispatchUserPrompt, guardDispatch, guardInputFor,
-  systemPrompt, violationsAsFeedback,
-  type Dispatch, type DispatchPayload, type Violation,
-} from "./frameworks";
+  dispatchUserPrompt, guardInputFor, systemPrompt, type DispatchPayload,
+} from "./compose.ts";
+import { guardDispatch, violationsAsFeedback, type Violation } from "./guard.ts";
+import { DispatchSchema, type Dispatch } from "./schema.ts";
 
 const MODEL = "claude-opus-5";
 

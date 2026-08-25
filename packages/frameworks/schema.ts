@@ -57,7 +57,33 @@ export const DispatchSchema = z.object({
   closing: z.string().min(20).max(800),
 });
 
+/**
+ * A passage sized for the threshold, not the reading. Same shape as
+ * PassageSchema -- evidence-bound, kosha-tagged -- with a tighter body so a
+ * teaser cannot quietly grow into the thing it is standing in front of.
+ */
+export const TeaserPassageSchema = PassageSchema.extend({
+  body: z.string().min(60).max(420),
+});
+
+export const TeaserSchema = z.object({
+  /** One sentence that places the reader before anything is asked of them. */
+  opening: z.string().min(40).max(500),
+  /**
+   * A small number of real, evidence-bound facts. No practice: a threshold
+   * does not assign homework, only the reading on the other side of it does.
+   * doctrine: teaser.no-practice
+   */
+  passages: z.array(TeaserPassageSchema).min(2).max(3),
+  /**
+   * The last line. Points at what is not being said yet, without inventing
+   * urgency to say it. doctrine: teaser.gestures-at-more
+   */
+  closing: z.string().min(20).max(400),
+});
+
 export type Passage = z.infer<typeof PassageSchema>;
 export type Practice = z.infer<typeof PracticeSchema>;
 export type Reading = z.infer<typeof ReadingSchema>;
 export type Dispatch = z.infer<typeof DispatchSchema>;
+export type Teaser = z.infer<typeof TeaserSchema>;

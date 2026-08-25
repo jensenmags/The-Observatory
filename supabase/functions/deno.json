@@ -3,6 +3,7 @@
   "imports": {
     "zod": "npm:zod@^4.4.3",
     "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@^0.120.0",
-    "@anthropic-ai/sdk/helpers/zod": "npm:@anthropic-ai/sdk@^0.120.0/helpers/zod"
+    "@anthropic-ai/sdk/helpers/zod": "npm:@anthropic-ai/sdk@^0.120.0/helpers/zod",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2.45.4"
   }
 }

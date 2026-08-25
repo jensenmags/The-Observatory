@@ -40,7 +40,7 @@ export interface Doctrine {
   appliesTo?: ReadingKind[];
 }
 
-export type ReadingKind = "solo" | "dispatch";
+export type ReadingKind = "solo" | "dispatch" | "teaser";
 
 export const FRAMEWORK_VERSION = "2.0.0";
 
@@ -260,6 +260,34 @@ export const DOCTRINES: Doctrine[] = [
     enforcement: "prompt",
     appliesTo: ["dispatch"],
   },
+
+  // -- Teaser-specific ------------------------------------------------------
+  {
+    id: "teaser.no-practice",
+    title: "A threshold does not assign homework",
+    instruction: "Do not give a practice, an assignment, or anything to do.",
+    rationale:
+      "A practice belongs to the reading on the other side of the threshold, " +
+      "earned by giving a full birth and staying for the whole of it. Handing " +
+      "one out here would make the threshold pretend to be the room.",
+    enforcement: "structural",
+    appliesTo: ["teaser"],
+  },
+  {
+    id: "teaser.gestures-at-more",
+    title: "Point at what is not being said yet",
+    instruction:
+      "End on a line that makes clear this is a fragment of a fuller reading, " +
+      "without naming a feature, a price, or a deadline, and without inventing " +
+      "urgency to get the reader to act.",
+    rationale:
+      "The pull has to come from the accuracy of what was just said, not from " +
+      "a manufactured fear of missing it -- that is the same discipline as the " +
+      "refusal of engagement mechanics, applied to the one moment in the " +
+      "product built to invite someone in.",
+    enforcement: "prompt",
+    appliesTo: ["teaser"],
+  },
 ];
 
 export function doctrinesFor(kind: ReadingKind): Doctrine[] {
@@ -279,6 +307,7 @@ export function renderDoctrine(kind: ReadingKind): string {
     kosha: "Order of composition",
     practice: "The practice",
     dispatch: "Writing for two people",
+    teaser: "The threshold",
   };
   const out: string[] = [];
   for (const [area, items] of groups) {

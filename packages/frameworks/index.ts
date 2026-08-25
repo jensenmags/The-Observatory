@@ -20,4 +20,5 @@ export * from "./voice.ts";
 export * from "./schema.ts";
 export * from "./guard.ts";
 export * from "./compose.ts";
+export * from "./teaser.ts";
 export * from "./writer.ts";

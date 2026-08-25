@@ -58,6 +58,27 @@ export interface DispatchFailure {
   violations?: Array<{ doctrine: string; location: string; message: string }>;
 }
 
+export interface TeaserFailure {
+  error: string;
+  violations?: Array<{ doctrine: string; location: string; message: string }>;
+}
+
+export async function requestTeaser(
+  body: unknown,
+): Promise<
+  { ok: true; data: Record<string, unknown> } | { ok: false; error: TeaserFailure }
+> {
+  const res = await fetch(endpoint("teaser"), {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify(body),
+  });
+  const data = await res
+    .json()
+    .catch(() => ({ error: "The response could not be read." }));
+  return res.ok ? { ok: true, data } : { ok: false, error: data };
+}
+
 export async function requestDispatch(
   body: unknown,
 ): Promise<

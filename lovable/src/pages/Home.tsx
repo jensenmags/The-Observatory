@@ -77,6 +77,32 @@ export default function Home() {
             </Link>
           </div>
         </div>
+
+        <hr className="rule" />
+
+        <div style={{ padding: "3rem 0" }}>
+          <p className="eyebrow">The Antechamber</p>
+          <h2 className="section" style={{ margin: "1.2rem 0 1.2rem" }}>
+            The room before this one.
+          </h2>
+          <p style={{ maxWidth: "40rem", marginBottom: "1.6rem" }}>
+            One birth, read back to you plainly -- three real lines drawn from
+            a full sidereal chart, and nothing invented to fill the space
+            around them.
+          </p>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <Link to="/antechamber">
+              <button className="primary" type="button">
+                Enter the Antechamber
+              </button>
+            </Link>
+            <Link to="/antechamber/preview">
+              <button className="primary" type="button">
+                See an example
+              </button>
+            </Link>
+          </div>
+        </div>
       </section>
 
       <footer className="wrap" style={{ paddingBottom: "4rem" }}>

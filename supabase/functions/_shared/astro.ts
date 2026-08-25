@@ -17,7 +17,7 @@ export class AstroServiceError extends Error {
   }
 }
 
-export async function synastry(input: unknown): Promise<Record<string, unknown>> {
+async function post(path: string, input: unknown): Promise<Record<string, unknown>> {
   if (!BASE) {
     throw new AstroServiceError(
       "ASTRO_API_URL is not set, so there is no chart service to compute against.",
@@ -27,7 +27,7 @@ export async function synastry(input: unknown): Promise<Record<string, unknown>>
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30_000);
   try {
-    const res = await fetch(`${BASE.replace(/\/$/, "")}/vedic/synastry`, {
+    const res = await fetch(`${BASE.replace(/\/$/, "")}${path}`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -53,4 +53,14 @@ export async function synastry(input: unknown): Promise<Record<string, unknown>>
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Two births, read against each other. Backs the Thread Room / dispatch. */
+export function synastry(input: unknown): Promise<Record<string, unknown>> {
+  return post("/vedic/synastry", input);
+}
+
+/** One birth, computed in full. Backs the Antechamber teaser. */
+export function chartContext(input: unknown): Promise<Record<string, unknown>> {
+  return post("/vedic/chart-context", input);
 }

@@ -14,7 +14,10 @@
 
 import { KOSHA_META, koshaRank, type Kosha } from "./koshas.ts";
 import { ALWAYS_FORBIDDEN, scanRegisters, type RegisterId } from "./voice.ts";
-import type { Dispatch, Passage, Practice, Reading } from "./schema.ts";
+import type { Dispatch, Passage, Practice, Reading, Teaser } from "./schema.ts";
+
+/** Anything the guard can check: a passage list, optionally a practice. */
+type Guardable = Reading | Dispatch | Teaser;
 
 export interface Violation {
   /** The doctrine this breaks. */
@@ -93,13 +96,19 @@ function evidenceClaims(evidenceText: string): Set<string> {
   return set;
 }
 
-function allProse(reading: Reading | Dispatch): Array<{ location: string; text: string }> {
+function allProse(reading: Guardable): Array<{ location: string; text: string }> {
   const out: Array<{ location: string; text: string }> = [
     { location: "opening", text: reading.opening },
     { location: "closing", text: reading.closing },
-    { location: "practice.instruction", text: reading.practice.instruction },
-    { location: "practice.occasion", text: reading.practice.occasion },
   ];
+  // A teaser has no practice by design (doctrine: teaser.no-practice) -- there
+  // is nothing to check here for it, which is the point, not an omission.
+  if ("practice" in reading) {
+    out.push(
+      { location: "practice.instruction", text: reading.practice.instruction },
+      { location: "practice.occasion", text: reading.practice.occasion },
+    );
+  }
   const groups: Array<[string, Passage[]]> =
     "passages" in reading
       ? [["passages", reading.passages]]
@@ -113,7 +122,7 @@ function allProse(reading: Reading | Dispatch): Array<{ location: string; text: 
   return out;
 }
 
-function passageGroups(reading: Reading | Dispatch): Array<[string, Passage[]]> {
+function passageGroups(reading: Guardable): Array<[string, Passage[]]> {
   return "passages" in reading
     ? [["passages", reading.passages]]
     : [["discoveries", reading.discoveries], ["tapasya", reading.tapasya]];
@@ -121,7 +130,7 @@ function passageGroups(reading: Reading | Dispatch): Array<[string, Passage[]]> 
 
 // -- individual checks -----------------------------------------------------
 
-function checkRegisters(reading: Reading | Dispatch): Violation[] {
+function checkRegisters(reading: Guardable): Violation[] {
   const out: Violation[] = [];
   // The self-monitoring register is scanned everywhere, but it is what the
   // practice doctrine exists to prevent, so a hit there is always a rejection.
@@ -147,7 +156,7 @@ function checkRegisters(reading: Reading | Dispatch): Violation[] {
   return out;
 }
 
-function checkEvidence(reading: Reading | Dispatch, input: GuardInput): Violation[] {
+function checkEvidence(reading: Guardable, input: GuardInput): Violation[] {
   const out: Violation[] = [];
   const valid = new Set(input.validEvidenceIds);
   for (const [name, list] of passageGroups(reading)) {
@@ -170,7 +179,7 @@ function checkEvidence(reading: Reading | Dispatch, input: GuardInput): Violatio
   return out;
 }
 
-function checkNoNewNumbers(reading: Reading | Dispatch, input: GuardInput): Violation[] {
+function checkNoNewNumbers(reading: Guardable, input: GuardInput): Violation[] {
   const known = evidenceClaims(input.evidenceText);
   const out: Violation[] = [];
   for (const { location, text } of allProse(reading)) {
@@ -191,7 +200,7 @@ function checkNoNewNumbers(reading: Reading | Dispatch, input: GuardInput): Viol
   return out;
 }
 
-function checkKoshaOrder(reading: Reading | Dispatch): Violation[] {
+function checkKoshaOrder(reading: Guardable): Violation[] {
   const out: Violation[] = [];
   for (const [name, list] of passageGroups(reading)) {
     let previous = -1;
@@ -336,6 +345,22 @@ export function guardDispatch(dispatch: Dispatch, input: GuardInput): GuardResul
     ...checkKoshaOrder(dispatch),
     ...checkPractice(dispatch.practice),
     ...checkKootaUse(dispatch, input),
+  ];
+  return { ok: !violations.some((v) => v.severity === "reject"), violations };
+}
+
+/**
+ * The threshold gets the shared checks -- evidence binding, no invented
+ * numbers, forbidden registers, kosha ordering -- and neither of the two that
+ * do not apply to it: there is no practice to check, and no koota grid to
+ * misuse in a single-chart reading.
+ */
+export function guardTeaser(teaser: Teaser, input: GuardInput): GuardResult {
+  const violations = [
+    ...checkRegisters(teaser),
+    ...checkEvidence(teaser, input),
+    ...checkNoNewNumbers(teaser, input),
+    ...checkKoshaOrder(teaser),
   ];
   return { ok: !violations.some((v) => v.severity === "reject"), violations };
 }

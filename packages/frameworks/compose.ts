@@ -14,7 +14,8 @@ import { VOICE_QUALITIES } from "./voice.ts";
 
 export interface Evidence {
   statement: string;
-  source: "a" | "b" | "both";
+  /** "self" is a solo chart's own testimony -- not one side of a pairing. */
+  source: "a" | "b" | "both" | "self";
   kind: string;
   data?: Record<string, unknown>;
 }
@@ -189,5 +190,40 @@ export function guardInputFor(payload: DispatchPayload) {
     evidenceText,
     kootaWithheld: !payload.relationship.koota_applicable,
     kootaTotal: payload.ashta_koota?.total,
+  };
+}
+
+export interface TeaserRequest {
+  firstName: string;
+  findings: Finding[];
+}
+
+export function teaserUserPrompt(req: TeaserRequest): string {
+  const { firstName, findings } = req;
+  const parts: string[] = [
+    `Write a threshold reading for ${firstName}. This is a teaser, not the ` +
+      "full reading: a small number of real, computed facts, offered honestly, " +
+      "with no practice and no promise of what comes next beyond a plain " +
+      "closing line.",
+    "\n## What the chart actually shows\n" + findings.map(renderFinding).join("\n\n"),
+    "\n## What to produce\n" +
+      "An opening of one or two sentences that places the reader before " +
+      "anything is asked of them. One short passage per finding above, in the " +
+      "order given -- do not reorder them, they are already outward-in by " +
+      "sheath. A closing line that points at what has not been said yet, " +
+      "without naming a feature or inventing urgency. Cite the finding ids " +
+      "behind every passage.",
+  ];
+  return parts.join("\n");
+}
+
+/** Everything the guard needs in order to check a teaser. */
+export function guardInputForTeaser(findings: Finding[]) {
+  const evidenceText = findings
+    .flatMap((f) => [f.summary, ...f.evidence.map((e) => e.statement)])
+    .join("\n");
+  return {
+    validEvidenceIds: findings.map((f) => f.id),
+    evidenceText,
   };
 }

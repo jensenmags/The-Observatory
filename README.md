@@ -94,6 +94,18 @@ the sixth:
 | 5 | Lineage Chart | Inherited patterns, intellectual and familial | Named on the live site |
 | 6 | **Thread Room** | A cross-chart reading between two people — not compatibility, the architecture, named | **Built here.** Real computation, guarded writing, calibrated against a hand-prepared reading. |
 
+A seventh page sits in front of all of them: **the Antechamber**, a one-birth
+teaser at `lovable/src/pages/Antechamber.tsx` (`/antechamber`, preview at
+`/antechamber/preview`). It computes a real chart, features two or three
+facts a fixed, deterministic selector picks from it — never a ranking that
+could drift — writes a short guarded reading over them, and stops there
+deliberately: the schema gives it no `practice` field at all
+(`TeaserSchema`), because a threshold does not assign homework. The Supabase
+`teaser` edge function backs it; an email left afterward is stored in this
+repository's own `antechamber_signups` table (see the migration under
+`supabase/migrations/`) rather than guessed into the live site's, since this
+repo has no access to that project's schema.
+
 ## The three lineages the Thread Room draws on
 
 Readings draw on three traditions at once, and the code keeps them distinct

@@ -72,3 +72,16 @@ export interface Porutham {
   }>;
   note: string;
 }
+
+export interface TeaserPassage {
+  title: string;
+  kosha: string;
+  evidence_ids: string[];
+  body: string;
+}
+
+export interface Teaser {
+  opening: string;
+  passages: TeaserPassage[];
+  closing: string;
+}

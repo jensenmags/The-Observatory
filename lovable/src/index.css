@@ -324,6 +324,67 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
   .screen-row { grid-template-columns: 7.5rem 4rem 1fr; }
 }
 
+/* ---- The Antechamber ---- */
+/* A quieter register than the Thread Room's boxed form: underline fields,
+   no card, the room before the instrument rather than the instrument itself. */
+
+.antechamber { padding: 5rem 0 6rem; }
+.ante-wrap { max-width: 30rem; margin: 0 auto; }
+.ante-title { margin: 1.6rem 0 1.3rem; }
+.ante-lede { font-size: 17px; line-height: 1.7; color: var(--text-soft); margin-bottom: 0.6rem; }
+.ante-note { font-size: 14px; color: var(--text-faint); font-style: italic; margin-bottom: 2.6rem; }
+
+.ante-field { margin-bottom: 1.7rem; position: relative; }
+.ante-field label {
+  display: block; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 0.6rem;
+}
+.ante-field input {
+  width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--rule-dark);
+  color: var(--text-bright); font-family: var(--serif); font-size: 18px;
+  padding: 0.4rem 0; border-radius: 0;
+}
+.ante-field input:focus { outline: none; border-bottom-color: var(--accent); }
+.ante-field .hint { font-size: 12px; font-style: italic; color: var(--text-faint); margin-top: 0.5rem; }
+
+.ante-date-row { display: grid; grid-template-columns: 4.5rem 4.5rem 1fr; gap: 1.1rem; }
+.ante-date-row input { text-align: left; }
+
+.ante-button {
+  background: none; border: 1px solid var(--rule-dark); color: var(--text-soft);
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.85rem 2.2rem; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
+}
+.ante-button:hover:not(:disabled) { border-color: var(--accent); color: var(--text-bright); }
+.ante-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.ante-disclaimer { font-size: 12.5px; color: var(--text-faint); margin-top: 1.6rem; }
+
+/* The reading, once read */
+.ante-reading { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule-dark); }
+.ante-reading .lede { font-size: 17px; margin-bottom: 2rem; }
+.ante-passage { margin: 1.8rem 0; padding-left: 1.2rem; border-left: 2px solid var(--accent-dim); }
+.ante-passage .label {
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint);
+  margin-bottom: 0.4rem;
+}
+.ante-passage h4 { font-family: var(--serif); font-weight: 400; font-size: 19px; color: var(--text-bright); margin-bottom: 0.4rem; }
+.ante-passage p { font-size: 15.5px; line-height: 1.7; color: var(--text); }
+.ante-closing { margin-top: 2.2rem; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.6; color: var(--text-soft); }
+
+.ante-invite { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 1px solid var(--rule-dark); }
+.ante-invite p { font-size: 13.5px; color: var(--text-faint); margin-bottom: 0.9rem; }
+.ante-invite-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.ante-invite-row input {
+  flex: 1; min-width: 12rem; background: transparent; border: none; border-bottom: 1px solid var(--rule-dark);
+  color: var(--text-bright); font-family: var(--body); font-size: 15px; padding: 0.4rem 0;
+}
+.ante-invite-row input:focus { outline: none; border-bottom-color: var(--accent); }
+
+@media (max-width: 480px) {
+  .ante-date-row { grid-template-columns: 1fr 1fr 1fr; }
+}
+
 @media print {
   body { background: #fff; color: var(--ink); }
   body::before { display: none; }

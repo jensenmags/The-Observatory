@@ -1,0 +1,15 @@
+project_id = "the-observatory"
+
+[functions.dispatch]
+# The browser calls this directly from the site, so it must not require a
+# Supabase user JWT. It is protected by the honeypot, the rate limiter and the
+# origin allow-list instead.
+verify_jwt = false
+
+[functions.places]
+verify_jwt = false
+
+[functions.teaser]
+# Same posture as dispatch: called directly by the browser, protected by the
+# honeypot, the rate limiter and the origin allow-list rather than a user JWT.
+verify_jwt = false

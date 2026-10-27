@@ -1,0 +1,15 @@
+{
+  "//": "Emits ESM with .js specifiers (rewriteRelativeImportExtensions turns the .ts imports Deno requires into .js on the way out) so node --test can run the suite directly.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "rewriteRelativeImportExtensions": true,
+    "outDir": ".test-build",
+    "rootDir": "."
+  },
+  "include": [
+    "*.ts"
+  ]
+}

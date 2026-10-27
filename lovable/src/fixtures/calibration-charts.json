@@ -1,0 +1,503 @@
+{
+  "charts": {
+    "a": {
+      "identity": {
+        "first_name": "Maggie"
+      },
+      "lagna": {
+        "degree": "0\u00b009'",
+        "sign": "Leo",
+        "nakshatra": "Magha",
+        "pada": 1,
+        "lord": "Sun",
+        "sensitivity": {
+          "degrees_into_sign": 0.1502,
+          "degrees_to_next_sign": 29.8498,
+          "minutes_since_sign_change": 0,
+          "minutes_until_sign_change": 153,
+          "near_boundary": true,
+          "note": "The rising sign changes within 20 minutes of this birth time. If the time is uncertain by more than a few minutes, treat every house placement as provisional."
+        }
+      },
+      "positions": [
+        {
+          "body": "Lagna",
+          "degree": "0\u00b009'",
+          "longitude": 120.1502,
+          "sign": "Leo",
+          "nakshatra": "Magha",
+          "pada": 1,
+          "house": null,
+          "retrograde": false,
+          "navamsa_sign": "Aries",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the throne \u2014 answers to the dead, and knows it"
+        },
+        {
+          "body": "Sun",
+          "degree": "29\u00b002'",
+          "longitude": 149.0402,
+          "sign": "Leo",
+          "nakshatra": "U. Phalguni",
+          "pada": 1,
+          "house": 1,
+          "retrograde": false,
+          "navamsa_sign": "Sagittarius",
+          "vargottama": false,
+          "dignity": "own sign",
+          "temperament": "the vow kept in daylight \u2014 loyal by contract, not by mood"
+        },
+        {
+          "body": "Moon",
+          "degree": "14\u00b055'",
+          "longitude": 194.9165,
+          "sign": "Libra",
+          "nakshatra": "Swati",
+          "pada": 3,
+          "house": 3,
+          "retrograde": false,
+          "navamsa_sign": "Aquarius",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the independent wind \u2014 bends, negotiates, will not be held"
+        },
+        {
+          "body": "Mercury",
+          "degree": "25\u00b035'",
+          "longitude": 175.5761,
+          "sign": "Virgo",
+          "nakshatra": "Chitra",
+          "pada": 1,
+          "house": 2,
+          "retrograde": false,
+          "navamsa_sign": "Leo",
+          "vargottama": false,
+          "dignity": "exalted",
+          "temperament": "the artisan \u2014 builds the beautiful surface and lives behind it"
+        },
+        {
+          "body": "Venus",
+          "degree": "14\u00b046'",
+          "longitude": 104.774,
+          "sign": "Cancer",
+          "nakshatra": "Pushya",
+          "pada": 4,
+          "house": 12,
+          "retrograde": false,
+          "navamsa_sign": "Scorpio",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the nourisher \u2014 feeds the room before it feeds itself"
+        },
+        {
+          "body": "Mars",
+          "degree": "15\u00b008'",
+          "longitude": 345.1259,
+          "sign": "Pisces",
+          "nakshatra": "U. Bhadrapada",
+          "pada": 4,
+          "house": 8,
+          "retrograde": true,
+          "navamsa_sign": "Scorpio",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the deep water \u2014 still on top, moving underneath"
+        },
+        {
+          "body": "Jupiter",
+          "degree": "12\u00b017'",
+          "longitude": 42.2886,
+          "sign": "Taurus",
+          "nakshatra": "Rohini",
+          "pada": 1,
+          "house": 10,
+          "retrograde": false,
+          "navamsa_sign": "Aries",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the growing thing \u2014 makes beauty and wants to keep it"
+        },
+        {
+          "body": "Saturn",
+          "degree": "2\u00b026'",
+          "longitude": 242.4359,
+          "sign": "Sagittarius",
+          "nakshatra": "Mula",
+          "pada": 1,
+          "house": 5,
+          "retrograde": false,
+          "navamsa_sign": "Aries",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the root \u2014 pulls things up to see what they were attached to"
+        },
+        {
+          "body": "Rahu",
+          "degree": "20\u00b022'",
+          "longitude": 320.359,
+          "sign": "Aquarius",
+          "nakshatra": "P. Bhadrapada",
+          "pada": 1,
+          "house": 7,
+          "retrograde": true,
+          "navamsa_sign": "Aries",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the fierce ascetic \u2014 burns off what it cannot carry"
+        },
+        {
+          "body": "Ketu",
+          "degree": "20\u00b022'",
+          "longitude": 140.359,
+          "sign": "Leo",
+          "nakshatra": "P. Phalguni",
+          "pada": 3,
+          "house": 1,
+          "retrograde": true,
+          "navamsa_sign": "Libra",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the ease \u2014 believes rest and pleasure are load-bearing"
+        }
+      ],
+      "computation": {
+        "node_type": "true",
+        "has_birth_time": true
+      }
+    },
+    "b": {
+      "identity": {
+        "first_name": "Stephen"
+      },
+      "lagna": {
+        "degree": "1\u00b001'",
+        "sign": "Virgo",
+        "nakshatra": "U. Phalguni",
+        "pada": 2,
+        "lord": "Mercury",
+        "sensitivity": {
+          "degrees_into_sign": 1.0223,
+          "degrees_to_next_sign": 28.9777,
+          "minutes_since_sign_change": 4,
+          "minutes_until_sign_change": 133,
+          "near_boundary": true,
+          "note": "The rising sign changes within 20 minutes of this birth time. If the time is uncertain by more than a few minutes, treat every house placement as provisional."
+        }
+      },
+      "positions": [
+        {
+          "body": "Lagna",
+          "degree": "1\u00b001'",
+          "longitude": 151.0223,
+          "sign": "Virgo",
+          "nakshatra": "U. Phalguni",
+          "pada": 2,
+          "house": null,
+          "retrograde": false,
+          "navamsa_sign": "Capricorn",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the vow kept in daylight \u2014 loyal by contract, not by mood"
+        },
+        {
+          "body": "Sun",
+          "degree": "3\u00b011'",
+          "longitude": 273.1802,
+          "sign": "Capricorn",
+          "nakshatra": "U. Ashadha",
+          "pada": 2,
+          "house": 5,
+          "retrograde": false,
+          "navamsa_sign": "Capricorn",
+          "vargottama": true,
+          "dignity": null,
+          "temperament": "the late victory \u2014 wins slowly and keeps what it wins"
+        },
+        {
+          "body": "Moon",
+          "degree": "3\u00b046'",
+          "longitude": 33.7599,
+          "sign": "Taurus",
+          "nakshatra": "Krittika",
+          "pada": 3,
+          "house": 9,
+          "retrograde": false,
+          "navamsa_sign": "Aquarius",
+          "vargottama": false,
+          "dignity": "exalted",
+          "temperament": "the razor \u2014 cuts clean and calls the cutting kindness"
+        },
+        {
+          "body": "Mercury",
+          "degree": "24\u00b037'",
+          "longitude": 264.6166,
+          "sign": "Sagittarius",
+          "nakshatra": "P. Ashadha",
+          "pada": 4,
+          "house": 4,
+          "retrograde": true,
+          "navamsa_sign": "Scorpio",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the early victory \u2014 persuades, and does not concede"
+        },
+        {
+          "body": "Venus",
+          "degree": "1\u00b020'",
+          "longitude": 271.3362,
+          "sign": "Capricorn",
+          "nakshatra": "U. Ashadha",
+          "pada": 2,
+          "house": 5,
+          "retrograde": false,
+          "navamsa_sign": "Capricorn",
+          "vargottama": true,
+          "dignity": null,
+          "temperament": "the late victory \u2014 wins slowly and keeps what it wins"
+        },
+        {
+          "body": "Mars",
+          "degree": "0\u00b049'",
+          "longitude": 330.824,
+          "sign": "Pisces",
+          "nakshatra": "P. Bhadrapada",
+          "pada": 4,
+          "house": 7,
+          "retrograde": false,
+          "navamsa_sign": "Cancer",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the fierce ascetic \u2014 burns off what it cannot carry"
+        },
+        {
+          "body": "Jupiter",
+          "degree": "10\u00b048'",
+          "longitude": 190.7995,
+          "sign": "Libra",
+          "nakshatra": "Swati",
+          "pada": 2,
+          "house": 2,
+          "retrograde": false,
+          "navamsa_sign": "Capricorn",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the independent wind \u2014 bends, negotiates, will not be held"
+        },
+        {
+          "body": "Saturn",
+          "degree": "8\u00b047'",
+          "longitude": 8.7797,
+          "sign": "Aries",
+          "nakshatra": "Ashwini",
+          "pada": 3,
+          "house": 8,
+          "retrograde": false,
+          "navamsa_sign": "Gemini",
+          "vargottama": false,
+          "dignity": "debilitated",
+          "temperament": "the first impulse \u2014 starts before it is ready, and is often right to"
+        },
+        {
+          "body": "Rahu",
+          "degree": "19\u00b035'",
+          "longitude": 319.5861,
+          "sign": "Aquarius",
+          "nakshatra": "Shatabhisha",
+          "pada": 4,
+          "house": 6,
+          "retrograde": true,
+          "navamsa_sign": "Pisces",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the empty circle \u2014 heals at a distance, guards its solitude"
+        },
+        {
+          "body": "Ketu",
+          "degree": "19\u00b035'",
+          "longitude": 139.5861,
+          "sign": "Leo",
+          "nakshatra": "P. Phalguni",
+          "pada": 2,
+          "house": 12,
+          "retrograde": true,
+          "navamsa_sign": "Virgo",
+          "vargottama": false,
+          "dignity": null,
+          "temperament": "the ease \u2014 believes rest and pleasure are load-bearing"
+        }
+      ],
+      "computation": {
+        "node_type": "true",
+        "has_birth_time": true
+      }
+    }
+  },
+  "ashta_koota": {
+    "system": "Ashta Koota",
+    "moon_a": {
+      "nakshatra": "Swati",
+      "sign": "Libra",
+      "nadi": "Antya",
+      "gana": "Deva",
+      "yoni": "Buffalo"
+    },
+    "moon_b": {
+      "nakshatra": "Krittika",
+      "sign": "Taurus",
+      "nadi": "Antya",
+      "gana": "Rakshasa",
+      "yoni": "Sheep"
+    },
+    "kootas": [
+      {
+        "name": "Varna",
+        "dimension": "spiritual inclination and ego compatibility",
+        "score": 1.0,
+        "maximum": 1.0,
+        "detail": "Shudra and Vaishya",
+        "contested": true
+      },
+      {
+        "name": "Vashya",
+        "dimension": "mutual respect, devotion, and the balance of power",
+        "score": 1.0,
+        "maximum": 2.0,
+        "detail": "Manava and Chatushpada",
+        "contested": true
+      },
+      {
+        "name": "Tara",
+        "dimension": "karmic destiny, mutual well-being, and longevity",
+        "score": 1.5,
+        "maximum": 3.0,
+        "detail": "a\u2192b counts 16 (tara 7, obstructed); b\u2192a counts 13 (tara 4, favourable)",
+        "contested": false
+      },
+      {
+        "name": "Yoni",
+        "dimension": "physical, instinctual, and intimate harmony",
+        "score": 2.0,
+        "maximum": 4.0,
+        "detail": "buffalo and sheep \u2014 neither drawn nor opposed",
+        "contested": false
+      },
+      {
+        "name": "Graha Maitri",
+        "dimension": "intellectual alignment and natural friendship",
+        "score": 5.0,
+        "maximum": 5.0,
+        "detail": "both Moons answer to Venus",
+        "contested": false
+      },
+      {
+        "name": "Gana",
+        "dimension": "temperament archetype \u2014 divine, human, or fierce",
+        "score": 0.0,
+        "maximum": 6.0,
+        "detail": "Deva and Rakshasa",
+        "contested": true
+      },
+      {
+        "name": "Bhakoot",
+        "dimension": "emotional connection, love, and household prosperity",
+        "score": 0.0,
+        "maximum": 7.0,
+        "detail": "Libra and Taurus stand 8/6 \u2014 shadashtaka",
+        "contested": false
+      },
+      {
+        "name": "Nadi",
+        "dimension": "physiological, energetic, and constitutional balance",
+        "score": 0.0,
+        "maximum": 8.0,
+        "detail": "both Antya",
+        "contested": false
+      }
+    ],
+    "total": 10.5,
+    "maximum": 36.0,
+    "threshold": 18.0,
+    "meets_threshold": false,
+    "note": "A screen, not a verdict. The classical threshold is 18 of 36. Low scores are routinely answered by cancellations in the deeper charts, and high scores do not by themselves describe a life."
+  },
+  "dasa_porutham": {
+    "system": "Dasa Porutham",
+    "poruthams": [
+      {
+        "name": "Dina",
+        "dimension": "day-to-day health and prosperity",
+        "passed": false,
+        "veto": false,
+        "detail": "Swati to Krittika counts 16"
+      },
+      {
+        "name": "Gana",
+        "dimension": "temperament archetype",
+        "passed": false,
+        "veto": false,
+        "detail": "Deva and Rakshasa"
+      },
+      {
+        "name": "Mahendra",
+        "dimension": "lineage, progeny, and shared devotion",
+        "passed": true,
+        "veto": true,
+        "detail": "Krittika stands 16 from Swati"
+      },
+      {
+        "name": "Stree Deergha",
+        "dimension": "long-term welfare and security",
+        "passed": true,
+        "veto": false,
+        "detail": "separation of 16 stars"
+      },
+      {
+        "name": "Yoni",
+        "dimension": "instinctual and intimate harmony",
+        "passed": true,
+        "veto": false,
+        "detail": "buffalo and sheep \u2014 neither drawn nor opposed"
+      },
+      {
+        "name": "Rasi",
+        "dimension": "emotional footing",
+        "passed": false,
+        "veto": false,
+        "detail": "Taurus stands 8 from Libra"
+      },
+      {
+        "name": "Rasyadhipathi",
+        "dimension": "the friendship of the ruling planets",
+        "passed": true,
+        "veto": false,
+        "detail": "both Moons answer to Venus"
+      },
+      {
+        "name": "Vashya",
+        "dimension": "mutual attraction and power balance",
+        "passed": true,
+        "veto": false,
+        "detail": "Manava and Chatushpada"
+      },
+      {
+        "name": "Rajju",
+        "dimension": "the longevity and protection of the bond itself",
+        "passed": true,
+        "veto": true,
+        "detail": "Kanta and Nabhi \u2014 different bands, the bond is not strained at one point"
+      },
+      {
+        "name": "Vedha",
+        "dimension": "mutual obstruction",
+        "passed": true,
+        "veto": false,
+        "detail": "Swati and Krittika do not obstruct each other"
+      }
+    ],
+    "passed_count": 7,
+    "total_count": 10,
+    "veto_failures": [],
+    "note": "The Tamil and Kerala traditions read this as ten separate questions rather than one total. Rajju and Mahendra carry veto weight; the remaining eight are read as texture, not as arithmetic."
+  }
+}

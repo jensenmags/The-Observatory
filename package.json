@@ -1,0 +1,18 @@
+{
+  "name": "the-observatory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A contemplative instrument built on sidereal Jyotisha.",
+  "workspaces": [
+    "packages/*",
+    "site",
+    "lovable"
+  ],
+  "scripts": {
+    "test": "npm run test --workspace @observatory/frameworks",
+    "build:site": "npm run build --workspace observatory-site",
+    "build:lovable": "npm run build --workspace observatory-lovable",
+    "sync:frameworks": "node scripts/sync-frameworks.mjs",
+    "check:frameworks": "node scripts/sync-frameworks.mjs --check"
+  }
+}
